@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bakım Modu | Convertly - Dosya Dönüştürme Hizmeti</title>
+    <meta name="description" content="Convertly şu anda bakım modunda. Daha iyi hizmet verebilmek için sistemimizi geliştiriyoruz. Kısa süre sonra tekrar hizmetinizdeyiz!">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    
+    <!-- Preconnect for performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- SEO Meta Tags -->
+    <meta property="og:title" content="Bakım Modu | Convertly">
+    <meta property="og:description" content="Convertly şu anda bakım modunda. Daha iyi hizmet verebilmek için sistemimizi geliştiriyoruz.">
+    <meta property="og:image" content="https://convertly.com.tr/assets/maintenance-og.jpg">
+    <meta property="og:url" content="https://convertly.com.tr/bakim">
+    <meta property="og:type" content="website">
+    
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Bakım Modu | Convertly">
+    <meta name="twitter:description" content="Convertly şu anda bakım modunda. Daha iyi hizmet verebilmek için sistemimizi geliştiriyoruz.">
+    <meta name="twitter:image" content="https://convertly.com.tr/assets/maintenance-twitter.jpg">
+    
+    <meta name="robots" content="noindex, nofollow">
+    <meta http-equiv="refresh" content="300"> <!-- Refresh every 5 minutes -->
+    
+    <style>
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #1A202C;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Background Animation */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .floating-shape {
+            position: absolute;
+            opacity: 0.1;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .floating-shape:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            background: #1ABC9C;
+            border-radius: 50%;
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .floating-shape:nth-child(2) {
+            width: 60px;
+            height: 60px;
+            background: #0B3D91;
+            border-radius: 30%;
+            top: 60%;
+            right: 20%;
+            animation-delay: 2s;
+        }
+
+        .floating-shape:nth-child(3) {
+            width: 100px;
+            height: 100px;
+            background: #1ABC9C;
+            border-radius: 20%;
+            bottom: 30%;
+            left: 70%;
+            animation-delay: 4s;
+        }
+
+        .floating-shape:nth-child(4) {
+            width: 40px;
+            height: 40px;
+            background: #0B3D91;
+            border-radius: 50%;
+            top: 80%;
+            left: 20%;
+            animation-delay: 1s;
+        }
+
+        .floating-shape:nth-child(5) {
+            width: 120px;
+            height: 120px;
+            background: #1ABC9C;
+            border-radius: 25%;
+            top: 10%;
+            right: 10%;
+            animation-delay: 3s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(180deg);
+            }
+        }
+
+        /* Particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            animation: particleFloat 8s linear infinite;
+        }
+
+        @keyframes particleFloat {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Main Container */
+        .maintenance-container {
+            position: relative;
+            z-index: 10;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .maintenance-content {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 32px;
+            padding: 80px 60px;
+            text-align: center;
+            max-width: 800px;
+            width: 100%;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .maintenance-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #1ABC9C 0%, #0B3D91 100%);
+        }
+
+        /* Logo */
+        .maintenance-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 40px;
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #1ABC9C 0%, #0B3D91 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            box-shadow: 0 8px 24px rgba(26, 188, 156, 0.3);
+        }
+
+        .logo-text {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            font-size: 32px;
+            color: #1A202C;
+            letter-spacing: -1px;
+        }
+
+        /* Maintenance Icon */
+        .maintenance-icon {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 40px;
+            background: linear-gradient(135deg, rgba(26, 188, 156, 0.1) 0%, rgba(11, 61, 145, 0.1) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .maintenance-icon svg {
+            color: #1ABC9C;
+            animation: iconRotate 3s ease-in-out infinite;
+        }
+
+        .maintenance-icon::before {
+            content: '';
+            position: absolute;
+            width: 140px;
+            height: 140px;
+            border: 2px solid rgba(26, 188, 156, 0.2);
+            border-radius: 50%;
+            animation: ripple 2s ease-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes iconRotate {
+            0%, 100% {
+                transform: rotate(0deg);
+            }
+            50% {
+                transform: rotate(10deg);
+            }
+        }
+
+        @keyframes ripple {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* Content */
+        .maintenance-title {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            font-size: 48px;
+            color: #1A202C;
+            margin-bottom: 24px;
+            line-height: 1.2;
+            letter-spacing: -1px;
+        }
+
+        .maintenance-subtitle {
+            font-size: 24px;
+            color: #4A5568;
+            margin-bottom: 32px;
+            font-weight: 500;
+        }
+
+        .maintenance-description {
+            font-size: 18px;
+            color: #4A5568;
+            line-height: 1.8;
+            max-width: 600px;
+            margin: 0 auto 50px;
+        }
+
+        /* Countdown Timer */
+        .countdown-section {
+            margin-bottom: 50px;
+        }
+
+        .countdown-title {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 20px;
+            color: #1A202C;
+            margin-bottom: 24px;
+        }
+
+        .countdown-timer {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .countdown-item {
+            background: linear-gradient(135deg, #1ABC9C 0%, #0B3D91 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 16px;
+            min-width: 80px;
+            box-shadow: 0 8px 24px rgba(26, 188, 156, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .countdown-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% {
+                left: -100%;
+            }
+            100% {
+                left: 100%;
+            }
+        }
+
+        .countdown-number {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            font-size: 32px;
+            display: block;
+            line-height: 1;
+        }
+
+        .countdown-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.9;
+            margin-top: 8px;
+        }
+
+        /* Progress Bar */
+        .progress-section {
+            margin-bottom: 50px;
+        }
+
+        .progress-title {
+            font-weight: 600;
+            font-size: 16px;
+            color: #1A202C;
+            margin-bottom: 16px;
+        }
+
+        .progress-bar {
+            background: rgba(26, 188, 156, 0.1);
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #1ABC9C 0%, #0B3D91 100%);
+            border-radius: 4px;
+            width: 0%;
+            transition: width 0.5s ease;
+            position: relative;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: progressShimmer 1.5s infinite;
+        }
+
+        @keyframes progressShimmer {
+            0% {
+                transform: translateX(-100%);
+            }
+            100% {
+                transform: translateX(100%);
+            }
+        }
+
+        .progress-text {
+            font-size: 14px;
+            color: #4A5568;
+            margin-top: 8px;
+        }
+
+        /* Status Updates */
+        .status-section {
+            margin-bottom: 50px;
+        }
+
+        .status-title {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 20px;
+            color: #1A202C;
+            margin-bottom: 24px;
+        }
+
+        .status-updates {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .status-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px;
+            background: rgba(26, 188, 156, 0.05);
+            border-radius: 12px;
+            margin-bottom: 12px;
+            text-align: left;
+            animation: slideInUp 0.6s ease-out;
+        }
+
+        .status-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .status-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #1ABC9C 0%, #0B3D91 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .status-content {
+            flex: 1;
+        }
+
+        .status-content h4 {
+            font-weight: 600;
+            color: #1A202C;
+            margin-bottom: 4px;
+            font-size: 14px;
+        }
+
+        .status-content p {
+            color: #4A5568;
+            font-size: 13px;
+            margin: 0;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Contact Section */
+        .contact-section {
+            margin-bottom: 40px;
+        }
+
+        .contact-title {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 18px;
+            color: #1A202C;
+            margin-bottom: 20px;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 32px;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #4A5568;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            padding: 12px 20px;
+            border-radius: 12px;
+            border: 1px solid transparent;
+        }
+
+        .contact-item:hover {
+            color: #1ABC9C;
+            background: rgba(26, 188, 156, 0.05);
+            border-color: rgba(26, 188, 156, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .contact-icon {
+            width: 20px;
+            height: 20px;
+            color: currentColor;
+        }
+
+        /* Newsletter */
+        .newsletter-section {
+            background: rgba(26, 188, 156, 0.05);
+            border: 1px solid rgba(26, 188, 156, 0.1);
+            border-radius: 20px;
+            padding: 32px;
+            margin-bottom: 30px;
+        }
+
+        .newsletter-title {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 18px;
+            color: #1A202C;
+            margin-bottom: 12px;
+        }
+
+        .newsletter-description {
+            color: #4A5568;
+            font-size: 14px;
+            margin-bottom: 24px;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 12px;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            background: white;
+            border: 2px solid #E2E8F0;
+            border-radius: 12px;
+            padding: 12px 16px;
+            font-size: 14px;
+            color: #1A202C;
+            transition: all 0.3s ease;
+        }
+
+        .newsletter-input:focus {
+            outline: none;
+            border-color: #1ABC9C;
+            box-shadow: 0 0 0 3px rgba(26, 188, 156, 0.1);
+        }
+
+        .newsletter-submit {
+            background: linear-gradient(135deg, #1ABC9C 0%, #0B3D91 100%);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .newsletter-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(26, 188, 156, 0.3);
+        }
+
+        /* Social Links */
+        .social-section {
+            border-top: 1px solid rgba(26, 188, 156, 0.1);
+            padding-top: 30px;
+        }
+
+        .social-title {
+            font-weight: 600;
+            color: #1A202C;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+        }
+
+        .social-link {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #1ABC9C 0%, #0B3D91 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(26, 188, 156, 0.2);
+        }
+
+        .social-link:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(26, 188, 156, 0.4);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .maintenance-content {
+                padding: 50px 30px;
+                border-radius: 24px;
+                margin: 20px;
+            }
+
+            .maintenance-title {
+                font-size: 36px;
+            }
+
+            .maintenance-subtitle {
+                font-size: 20px;
+            }
+
+            .maintenance-description {
+                font-size: 16px;
+            }
+
+            .countdown-timer {
+                gap: 16px;
+            }
+
+            .countdown-item {
+                padding: 16px;
+                min-width: 70px;
+            }
+
+            .countdown-number {
+                font-size: 24px;
+            }
+
+            .contact-info {
+                flex-direction: column;
+                gap: 16px;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+            }
+
+            .social-links {
+                gap: 12px;
+            }
+
+            .social-link {
+                width: 44px;
+                height: 44px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .maintenance-content {
+                padding: 40px 20px;
+            }
+
+            .logo-text {
+                font-size: 24px;
+            }
+
+            .maintenance-icon {
+                width: 100px;
+                height: 100px;
+            }
+
+            .maintenance-title {
+                font-size: 28px;
+            }
+
+            .maintenance-subtitle {
+                font-size: 18px;
+            }
+
+            .countdown-timer {
+                gap: 12px;
+            }
+
+            .countdown-item {
+                padding: 12px;
+                min-width: 60px;
+            }
+
+            .countdown-number {
+                font-size: 20px;
+            }
+
+            .countdown-label {
+                font-size: 10px;
+            }
+
+            .newsletter-section {
+                padding: 24px 20px;
+            }
+        }
+
+        /* Print styles */
+        @media print {
+            .bg-animation,
+            .particles,
+            .newsletter-section,
+            .social-section {
+                display: none !important;
+            }
+
+            body {
+                background: white !important;
+            }
+
+            .maintenance-content {
+                background: white !important;
+                box-shadow: none !important;
+                border: 1px solid #ccc !important;
+            }
+        }
+
+        /* Accessibility */
+        @media (prefers-reduced-motion: reduce) {
+            .floating-shape,
+            .particle,
+            .maintenance-icon,
+            .countdown-item::before,
+            .progress-fill::after {
+                animation: none;
+            }
+        }
+
+        /* High contrast mode */
+        @media (prefers-contrast: high) {
+            .maintenance-content {
+                border-width: 2px;
+            }
+
+            .countdown-item,
+            .social-link {
+                border: 2px solid #000;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Animation -->
+    <div class="bg-animation">
+        <div class="floating-shape"></div>
+        <div class="floating-shape"></div>
+        <div class="floating-shape"></div>
+        <div class="floating-shape"></div>
+        <div class="floating-shape"></div>
+    </div>
+
+    <!-- Particles -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Main Content -->
+    <div class="maintenance-container">
+        <div class="maintenance-content">
+            <!-- Logo -->
+            <div class="maintenance-logo">
+                <div class="logo-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" fill="currentColor"/>
+                    </svg>
+                </div>
+                <span class="logo-text">Convertly</span>
+            </div>
+
+            <!-- Maintenance Icon -->
+            <div class="maintenance-icon">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                </svg>
+            </div>
+
+            <!-- Content -->
+            <h1 class="maintenance-title">Bakım Modu</h1>
+            <h2 class="maintenance-subtitle">Daha İyi Hizmet İçin Çalışıyoruz</h2>
+            <p class="maintenance-description">
+                Convertly şu anda bakım modunda. Sistemimizi geliştiriyor ve yeni özellikler ekliyoruz. 
+                Size daha iyi, daha hızlı ve daha güvenilir bir hizmet sunabilmek için çalışıyoruz. 
+                Kısa süre sonra tekrar hizmetinizdeyiz!
+            </p>
+
+            <!-- Countdown Timer -->
+            <div class="countdown-section">
+                <h3 class="countdown-title">Tahmini Açılış Süresi</h3>
+                <div class="countdown-timer" id="countdown">
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="days">00</span>
+                        <span class="countdown-label">Gün</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="hours">00</span>
+                        <span class="countdown-label">Saat</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="minutes">00</span>
+                        <span class="countdown-label">Dakika</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="seconds">00</span>
+                        <span class="countdown-label">Saniye</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="progress-section">
+                <div class="progress-title">Bakım İlerlemesi</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="progress-text" id="progressText">%75 Tamamlandı</div>
+            </div>
+
+            <!-- Status Updates -->
+            <div class="status-section">
+                <h3 class="status-title">Son Güncellemeler</h3>
+                <div class="status-updates">
+                    <div class="status-item">
+                        <div class="status-icon">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20,6 9,17 4,12"/>
+                            </svg>
+                        </div>
+                        <div class="status-content">
+                            <h4>Veritabanı Optimizasyonu</h4>
+                            <p>Tamamlandı - 14:30</p>
+                        </div>
+                    </div>
+                    <div class="status-item">
+                        <div class="status-icon">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="3"/>
+                                <path d="M12 1v6m0 6v6"/>
+                            </svg>
+                        </div>
+                        <div class="status-content">
+                            <h4>Yeni Özellikler Ekleniyor</h4>
+                            <p>Devam ediyor - 15:45</p>
+                        </div>
+                    </div>
+                    <div class="status-item">
+                        <div class="status-icon">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <path d="M12 6v6l4 2"/>
+                            </svg>
+                        </div>
+                        <div class="status-content">
+                            <h4>Final Testler</h4>
+                            <p>Yakında başlayacak</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Newsletter -->
+            <div class="newsletter-section">
+                <h3 class="newsletter-title">Açıldığımızda Haberdar Olun</h3>
+                <p class="newsletter-description">
+                    E-posta adresinizi bırakın, bakım tamamlandığında size haber verelim.
+                </p>
+                <form class="newsletter-form" id="newsletterForm">
+                    <input type="email" class="newsletter-input" placeholder="E-posta adresiniz" required>
+                    <button type="submit" class="newsletter-submit">Bilgilendir</button>
+                </form>
+            </div>
+
+            <!-- Contact Info -->
+            <div class="contact-section">
+                <h3 class="contact-title">Acil Durumlar İçin İletişim</h3>
+                <div class="contact-info">
+                    <a href="mailto:support@convertly.com.tr" class="contact-item">
+                        <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                            <polyline points="22,6 12,13 2,6"/>
+                        </svg>
+                        <span>support@convertly.com.tr</span>
+                    </a>
+                    <a href="tel:+902123456789" class="contact-item">
+                        <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                        </svg>
+                        <span>+90 (212) 345 67 89</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Social Media -->
+            <div class="social-section">
+                <h3 class="social-title">Bizi Takip Edin</h3>
+                <div class="social-links">
+                    <a href="#" class="social-link" aria-label="Twitter">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="social-link" aria-label="LinkedIn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                            <rect x="2" y="9" width="4" height="12"/>
+                            <circle cx="4" cy="4" r="2"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="social-link" aria-label="Instagram">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="social-link" aria-label="Facebook">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Maintenance Page JavaScript
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize countdown
+            initCountdown();
+            
+            // Initialize progress
+            initProgress();
+            
+            // Create particles
+            createParticles();
+            
+            // Setup newsletter form
+            setupNewsletter();
+            
+            // Auto refresh page every 5 minutes
+            setInterval(() => {
+                window.location.reload();
+            }, 300000);
+        });
+
+        function initCountdown() {
+            // Set target date (48 hours from now)
+            const targetDate = new Date();
+            targetDate.setHours(targetDate.getHours() + 48);
+
+            function updateCountdown() {
+                const now = new Date().getTime();
+                const target = targetDate.getTime();
+                const distance = target - now;
+
+                if (distance > 0) {
+                    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                    document.getElementById('days').textContent = days.toString().padStart(2, '0');
+                    document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+                    document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+                    document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+                } else {
+                    // Countdown finished
+                    document.getElementById('days').textContent = '00';
+                    document.getElementById('hours').textContent = '00';
+                    document.getElementById('minutes').textContent = '00';
+                    document.getElementById('seconds').textContent = '00';
+                    
+                    // Redirect to main site
+                    setTimeout(() => {
+                        window.location.href = 'index.html';
+                    }, 2000);
+                }
+            }
+
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+        }
+
+        function initProgress() {
+            const progressFill = document.getElementById('progressFill');
+            const progressText = document.getElementById('progressText');
+            
+            // Simulate progress from 75% to 100%
+            let progress = 75;
+            
+            function updateProgress() {
+                if (progress < 100) {
+                    progress += Math.random() * 0.5; // Random increment
+                    if (progress > 100) progress = 100;
+                    
+                    progressFill.style.width = progress + '%';
+                    progressText.textContent = `%${Math.floor(progress)} Tamamlandı`;
+                }
+            }
+
+            updateProgress();
+            setInterval(updateProgress, 10000); // Update every 10 seconds
+        }
+
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 50;
+
+            for (let i = 0; i < particleCount; i++) {
+                setTimeout(() => {
+                    const particle = document.createElement('div');
+                    particle.className = 'particle';
+                    particle.style.left = Math.random() * 100 + '%';
+                    particle.style.animationDelay = Math.random() * 8 + 's';
+                    particle.style.animationDuration = (8 + Math.random() * 4) + 's';
+                    
+                    particlesContainer.appendChild(particle);
+                    
+                    // Remove particle after animation
+                    setTimeout(() => {
+                        if (particle.parentNode) {
+                            particle.parentNode.removeChild(particle);
+                        }
+                    }, 12000);
+                }, i * 200);
+            }
+
+            // Continuously create new particles
+            setTimeout(() => {
+                createParticles();
+            }, 10000);
+        }
+
+        function setupNewsletter() {
+            const form = document.getElementById('newsletterForm');
+            const submitBtn = form.querySelector('.newsletter-submit');
+            
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const email = form.querySelector('.newsletter-input').value;
+                const originalText = submitBtn.textContent;
+                
+                // Show loading state
+                submitBtn.textContent = 'Kaydediliyor...';
+                submitBtn.disabled = true;
+                
+                // Simulate API call
+                setTimeout(() => {
+                    // Show success state
+                    submitBtn.textContent = 'Kaydedildi!';
+                    submitBtn.style.background = '#38A169';
+                    
+                    // Show success message
+                    showMessage('E-posta adresiniz kaydedildi! Bakım tamamlandığında sizi bilgilendireceğiz.', 'success');
+                    
+                    // Reset form
+                    form.reset();
+                    
+                    // Reset button after 3 seconds
+                    setTimeout(() => {
+                        submitBtn.textContent = originalText;
+                        submitBtn.disabled = false;
+                        submitBtn.style.background = '';
+                    }, 3000);
+                }, 1500);
+            });
+        }
+
+        function showMessage(message, type = 'info') {
+            // Create message element
+            const messageDiv = document.createElement('div');
+            messageDiv.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: ${type === 'success' ? '#38A169' : '#1ABC9C'};
+                color: white;
+                padding: 16px 24px;
+                border-radius: 12px;
+                font-weight: 500;
+                z-index: 10000;
+                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+                transform: translateX(100%);
+                transition: transform 0.3s ease;
+                max-width: 300px;
+                font-size: 14px;
+                line-height: 1.4;
+            `;
+            messageDiv.textContent = message;
+            
+            document.body.appendChild(messageDiv);
+            
+            // Animate in
+            setTimeout(() => {
+                messageDiv.style.transform = 'translateX(0)';
+            }, 100);
+            
+            // Remove after 5 seconds
+            setTimeout(() => {
+                messageDiv.style.transform = 'translateX(100%)';
+                setTimeout(() => {
+                    if (messageDiv.parentNode) {
+                        messageDiv.parentNode.removeChild(messageDiv);
+                    }
+                }, 300);
+            }, 5000);
+        }
+
+        // Track maintenance page views (for analytics)
+        if (typeof gtag !== 'undefined') {
+            gtag('event', 'maintenance_page_view', {
+                'timestamp': new Date().toISOString()
+            });
+        }
+
+        // Log maintenance page visit
+        console.log('Maintenance page loaded at:', new Date().toISOString());
+    </script>
+</body>
+</html>

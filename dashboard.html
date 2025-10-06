@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - FileConverter</title>
+    <meta name="description" content="FileConverter kullanıcı paneli. Dönüştürme geçmişinizi görüntüleyin, dosyalarınızı yönetin ve hesap ayarlarınızı düzenleyin.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <!-- Logo -->
+                <div class="nav-logo">
+                    <div class="logo-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <span class="logo-text">FileConverter</span>
+                </div>
+
+                <!-- Navigation Menu -->
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">Ana Sayfa</a></li>
+                    <li><a href="converter.html" class="nav-link">Dönüştürücü</a></li>
+                    <li><a href="pricing.html" class="nav-link">Fiyatlandırma</a></li>
+                    <li><a href="about.html" class="nav-link">Hakkımızda</a></li>
+                    <li><a href="contact.html" class="nav-link">İletişim</a></li>
+                </ul>
+
+                <!-- User Menu -->
+                <div class="nav-auth">
+                    <div class="user-menu">
+                        <div class="user-profile" id="user-profile">
+                            <div class="user-avatar">
+                                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=64&h=64&fit=crop&crop=face" alt="User Avatar">
+                            </div>
+                            <span class="user-name">Ahmet Yılmaz</span>
+                            <svg class="dropdown-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="6,9 12,15 18,9"/>
+                            </svg>
+                        </div>
+                        
+                        <div class="user-dropdown" id="user-dropdown">
+                            <a href="dashboard.html" class="dropdown-item active">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="3" width="7" height="9"/>
+                                    <rect x="14" y="3" width="7" height="5"/>
+                                    <rect x="14" y="12" width="7" height="9"/>
+                                    <rect x="3" y="16" width="7" height="5"/>
+                                </svg>
+                                Dashboard
+                            </a>
+                            <a href="profile.html" class="dropdown-item">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                    <circle cx="12" cy="7" r="4"/>
+                                </svg>
+                                Profil
+                            </a>
+                            <a href="settings.html" class="dropdown-item">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="12" cy="12" r="3"/>
+                                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1 1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                                </svg>
+                                Ayarlar
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a href="pricing.html" class="dropdown-item">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                                </svg>
+                                Premium'a Geç
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a href="index.html" class="dropdown-item logout">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                                    <polyline points="16,17 21,12 16,7"/>
+                                    <line x1="21" y1="12" x2="9" y2="12"/>
+                                </svg>
+                                Çıkış Yap
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mobile Menu Toggle -->
+                <button class="mobile-toggle" aria-label="Menüyü aç/kapat">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Dashboard Section -->
+    <main class="dashboard-main">
+        <div class="container">
+            <!-- Page Header -->
+            <div class="dashboard-header">
+                <div class="header-content">
+                    <h1 class="dashboard-title">Hoş Geldin, <span class="text-gradient">Ahmet</span>!</h1>
+                    <p class="dashboard-subtitle">
+                        Dönüştürme geçmişinizi inceleyin ve yeni dosyalarınızı işlemeye başlayın.
+                    </p>
+                </div>
+                <div class="header-actions">
+                    <a href="converter.html" class="quick-convert-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                            <polyline points="14,2 14,8 20,8"/>
+                            <line x1="16" y1="13" x2="8" y2="13"/>
+                            <line x1="16" y1="17" x2="8" y2="17"/>
+                            <polyline points="10,9 9,9 8,9"/>
+                        </svg>
+                        Hızlı Dönüştür
+                    </a>
+                </div>
+            </div>
+
+            <!-- Dashboard Stats -->
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                            <polyline points="14,2 14,8 20,8"/>
+                            <line x1="16" y1="13" x2="8" y2="13"/>
+                            <line x1="16" y1="17" x2="8" y2="17"/>
+                            <polyline points="10,9 9,9 8,9"/>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <span class="stat-number">147</span>
+                        <span class="stat-label">Toplam Dönüştürme</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="22,12 18,12 15,21 9,3 6,12 2,12"/>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <span class="stat-number">23</span>
+                        <span class="stat-label">Bu Ay</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <polyline points="12,6 12,12 16,14"/>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <span class="stat-number">2.4dk</span>
+                        <span class="stat-label">Ortalama Süre</span>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <span class="stat-number">27/50</span>
+                        <span class="stat-label">Aylık Limit</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Content -->
+            <div class="dashboard-content">
+                <!-- Recent Conversions -->
+                <div class="recent-conversions">
+                    <div class="section-header">
+                        <h2 class="section-title">Son Dönüştürmeler</h2>
+                        <div class="section-actions">
+                            <button class="filter-btn" id="filter-btn">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polygon points="22,3 2,3 10,12.46 10,19 14,21 14,12.46 22,3"/>
+                                </svg>
+                                Filtrele
+                            </button>
+                            <a href="history.html" class="view-all-btn">Tümünü Gör</a>
+                        </div>
+                    </div>
+
+                    <div class="conversions-list" id="conversions-list">
+                        <!-- Conversion Item 1 -->
+                        <div class="conversion-item">
+                            <div class="conversion-icon">
+                                <div class="file-icon pdf">PDF</div>
+                                <svg class="arrow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="5" y1="12" x2="19" y2="12"/>
+                                    <polyline points="12,5 19,12 12,19"/>
+                                </svg>
+                                <div class="file-icon word">DOC</div>
+                            </div>
+                            <div class="conversion-info">
+                                <div class="conversion-name">rapor_2024_final.pdf → rapor_2024_final.docx</div>
+                                <div class="conversion-details">
+                                    <span>2.3 MB</span>
+                                    <span>•</span>
+                                    <span>2 dakika önce</span>
+                                    <span class="conversion-status success">Tamamlandı</span>
+                                </div>
+                            </div>
+                            <div class="conversion-actions">
+                                <button class="action-btn" title="İndir">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                        <polyline points="7,10 12,15 17,10"/>
+                                        <line x1="12" y1="15" x2="12" y2="3"/>
+                                    </svg>
+                                </button>
+                                <button class="action-btn delete" title="Sil">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="3,6 5,6 21,6"/>
+                                        <path d="M19,6v14a2 2 0 0 1-2,2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Conversion Item 2 -->
+                        <div class="conversion-item">
+                            <div class="conversion-icon">
+                                <div class="file-icon image">JPG</div>
+                                <svg class="arrow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="5" y1="12" x2="19" y2="12"/>
+                                    <polyline points="12,5 19,12 12,19"/>
+                                </svg>
+                                <div class="file-icon image">PNG</div>
+                            </div>
+                            <div class="conversion-info">
+                                <div class="conversion-name">logo_tasarim.jpg → logo_tasarim.png</div>
+                                <div class="conversion-details">
+                                    <span>1.8 MB</span>
+                                    <span>•</span>
+                                    <span>15 dakika önce</span>
+                                    <span class="conversion-status success">Tamamlandı</span>
+                                </div>
+                            </div>
+                            <div class="conversion-actions">
+                                <button class="action-btn" title="İndir">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                        <polyline points="7,10 12,15 17,10"/>
+                                        <line x1="12" y1="15" x2="12" y2="3"/>
+                                    </svg>
+                                </button>
+                                <button class="action-btn delete" title="Sil">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="3,6 5,6 21,6"/>
+                                        <path d="M19,6v14a2 2 0 0 1-2,2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Processing Item -->
+                        <div class="conversion-item">
+                            <div class="conversion-icon">
+                                <div class="file-icon video">MP4</div>
+                                <svg class="arrow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="5" y1="12" x2="19" y2="12"/>
+                                    <polyline points="12,5 19,12 12,19"/>
+                                </svg>
+                                <div class="file-icon video">AVI</div>
+                            </div>
+                            <div class="conversion-info">
+                                <div class="conversion-name">proje_video.mp4 → proje_video.avi</div>
+                                <div class="conversion-details">
+                                    <span>45.2 MB</span>
+                                    <span>•</span>
+                                    <span>İşleniyor...</span>
+                                    <span class="conversion-status processing">İşleniyor</span>
+                                </div>
+                            </div>
+                            <div class="conversion-actions">
+                                <div class="processing-spinner">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 12a9 9 0 11-6.219-8.56"/>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Error Item -->
+                        <div class="conversion-item">
+                            <div class="conversion-icon">
+                                <div class="file-icon excel">XLS</div>
+                                <svg class="arrow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="5" y1="12" x2="19" y2="12"/>
+                                    <polyline points="12,5 19,12 12,19"/>
+                                </svg>
+                                <div class="file-icon pdf">PDF</div>
+                            </div>
+                            <div class="conversion-info">
+                                <div class="conversion-name">veri_analizi.xlsx → veri_analizi.pdf</div>
+                                <div class="conversion-details">
+                                    <span>5.7 MB</span>
+                                    <span>•</span>
+                                    <span>1 saat önce</span>
+                                    <span class="conversion-status error">Hata</span>
+                                </div>
+                            </div>
+                            <div class="conversion-actions">
+                                <button class="action-btn retry" title="Tekrar Dene">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="23,4 23,10 17,10"/>
+                                        <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+                                    </svg>
+                                </button>
+                                <button class="action-btn delete" title="Sil">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="3,6 5,6 21,6"/>
+                                        <path d="M19,6v14a2 2 0 0 1-2,2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- More items... -->
+                        <div class="conversion-item">
+                            <div class="conversion-icon">
+                                <div class="file-icon word">DOC</div>
+                                <svg class="arrow-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="5" y1="12" x2="19" y2="12"/>
+                                    <polyline points="12,5 19,12 12,19"/>
+                                </svg>
+                                <div class="file-icon pdf">PDF</div>
+                            </div>
+                            <div class="conversion-info">
+                                <div class="conversion-name">sunum_notlari.docx → sunum_notlari.pdf</div>
+                                <div class="conversion-details">
+                                    <span>890 KB</span>
+                                    <span>•</span>
+                                    <span>3 saat önce</span>
+                                    <span class="conversion-status success">Tamamlandı</span>
+                                </div>
+                            </div>
+                            <div class="conversion-actions">
+                                <button class="action-btn" title="İndir">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                        <polyline points="7,10 12,15 17,10"/>
+                                        <line x1="12" y1="15" x2="12" y2="3"/>
+                                    </svg>
+                                </button>
+                                <button class="action-btn delete" title="Sil">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="3,6 5,6 21,6"/>
+                                        <path d="M19,6v14a2 2 0 0 1-2,2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dashboard Sidebar -->
+                <div class="dashboard-sidebar">
+                    <!-- Quick Actions -->
+                    <div class="quick-actions">
+                        <h3 class="sidebar-title">Hızlı Erişim</h3>
+                        <div class="action-grid">
+                            <a href="converter.html?type=pdf" class="action-card">
+                                <div class="action-icon pdf">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                        <polyline points="14,2 14,8 20,8"/>
+                                        <line x1="16" y1="13" x2="8" y2="13"/>
+                                        <line x1="16" y1="17" x2="8" y2="17"/>
+                                        <polyline points="10,9 9,9 8,9"/>
+                                    </svg>
+                                </div>
+                                <span>PDF Dönüştür</span>
+                            </a>
+                            
+                            <a href="converter.html?type=image" class="action-card">
+                                <div class="action-icon image">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                                        <circle cx="8.5" cy="8.5" r="1.5"/>
+                                        <polyline points="21,15 16,10 5,21"/>
+                                    </svg>
+                                </div>
+                                <span>Resim Dönüştür</span>
+                            </a>
+                            
+                            <a href="converter.html?type=document" class="action-card">
+                                <div class="action-icon document">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                        <polyline points="14,2 14,8 20,8"/>
+                                        <line x1="16" y1="13" x2="8" y2="13"/>
+                                        <line x1="16" y1="17" x2="8" y2="17"/>
+                                        <polyline points="10,9 9,9 8,9"/>
+                                    </svg>
+                                </div>
+                                <span>Doküman</span>
+                            </a>
+                            
+                            <a href="converter.html?type=video" class="action-card">
+                                <div class="action-icon video">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polygon points="23,7 16,12 23,17 23,7"/>
+                                        <rect x="1" y="5" width="15" height="14" rx="2" ry="2"/>
+                                    </svg>
+                                </div>
+                                <span>Video</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Storage Usage -->
+                    <div class="storage-usage">
+                        <h3 class="sidebar-title">Depolama Kullanımı</h3>
+                        <div class="usage-info">
+                            <div class="usage-text">
+                                <span class="used">2.4 GB</span>
+                                <span class="total">/ 10 GB</span>
+                            </div>
+                            <div class="usage-bar">
+                                <div class="usage-fill" style="width: 24%;"></div>
+                            </div>
+                            <div class="usage-details">
+                                <div class="usage-item">
+                                    <span class="usage-type">PDF Dosyaları</span>
+                                    <span class="usage-size">1.2 GB</span>
+                                </div>
+                                <div class="usage-item">
+                                    <span class="usage-type">Resimler</span>
+                                    <span class="usage-size">850 MB</span>
+                                </div>
+                                <div class="usage-item">
+                                    <span class="usage-type">Videolar</span>
+                                    <span class="usage-size">350 MB</span>
+                                </div>
+                            </div>
+                        </div>
+                        <a href="pricing.html" class="upgrade-btn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                            </svg>
+                            Premium'a Geç
+                        </a>
+                    </div>
+
+                    <!-- Recent Activity -->
+                    <div class="recent-activity">
+                        <h3 class="sidebar-title">Son Aktiviteler</h3>
+                        <div class="activity-list">
+                            <div class="activity-item">
+                                <div class="activity-icon success">
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="20,6 9,17 4,12"/>
+                                    </svg>
+                                </div>
+                                <div class="activity-content">
+                                    <span class="activity-text">3 dosya dönüştürüldü</span>
+                                    <span class="activity-time">2 dakika önce</span>
+                                </div>
+                            </div>
+                            
+                            <div class="activity-item">
+                                <div class="activity-icon info">
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="12" cy="12" r="10"/>
+                                        <line x1="12" y1="16" x2="12" y2="12"/>
+                                        <line x1="12" y1="8" x2="12.01" y2="8"/>
+                                    </svg>
+                                </div>
+                                <div class="activity-content">
+                                    <span class="activity-text">Profil güncellendi</span>
+                                    <span class="activity-time">1 saat önce</span>
+                                </div>
+                            </div>
+                            
+                            <div class="activity-item">
+                                <div class="activity-icon warning">
+                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                                        <line x1="12" y1="9" x2="12" y2="13"/>
+                                        <line x1="12" y1="17" x2="12.01" y2="17"/>
+                                    </svg>
+                                </div>
+                                <div class="activity-content">
+                                    <span class="activity-text">Dönüştürme limitine yaklaştınız</span>
+                                    <span class="activity-time">3 saat önce</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Filter Modal -->
+    <div class="modal-overlay" id="filter-modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Dönüştürmeleri Filtrele</h3>
+                <button class="modal-close" id="modal-close">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+            
+            <div class="modal-body">
+                <div class="filter-group">
+                    <label class="filter-label">Dosya Türü</label>
+                    <div class="filter-options">
+                        <label class="filter-option">
+                            <input type="checkbox" name="fileType" value="pdf" checked>
+                            <span class="checkmark"></span>
+                            PDF
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" name="fileType" value="image" checked>
+                            <span class="checkmark"></span>
+                            Resim
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" name="fileType" value="document" checked>
+                            <span class="checkmark"></span>
+                            Doküman
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" name="fileType" value="video" checked>
+                            <span class="checkmark"></span>
+                            Video
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="filter-group">
+                    <label class="filter-label">Durum</label>
+                    <div class="filter-options">
+                        <label class="filter-option">
+                            <input type="checkbox" name="status" value="success" checked>
+                            <span class="checkmark"></span>
+                            Tamamlandı
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" name="status" value="processing">
+                            <span class="checkmark"></span>
+                            İşleniyor
+                        </label>
+                        <label class="filter-option">
+                            <input type="checkbox" name="status" value="error">
+                            <span class="checkmark"></span>
+                            Hatalı
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="filter-group">
+                    <label class="filter-label">Tarih Aralığı</label>
+                    <select class="filter-select" name="dateRange">
+                        <option value="today">Bugün</option>
+                        <option value="week">Bu Hafta</option>
+                        <option value="month" selected>Bu Ay</option>
+                        <option value="all">Tümü</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="modal-footer">
+                <button class="btn-secondary" id="filter-reset">Temizle</button>
+                <button class="btn-primary" id="filter-apply">Uygula</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Background Decorations -->
+    <div class="bg-decoration bg-circle-1"></div>
+    <div class="bg-decoration bg-circle-2"></div>
+    <div class="bg-decoration bg-circle-3"></div>
+
+    <script src="assets/dashboard.js"></script>
+</body>
+</html>

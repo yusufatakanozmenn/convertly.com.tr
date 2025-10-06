@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Ayarları - FileConverter</title>
+    <meta name="description" content="FileConverter hesap ayarları. Profil bilgilerinizi güncelleyin, güvenlik ayarlarınızı yönetin ve abonelik planınızı kontrol edin.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <!-- Logo -->
+                <div class="nav-logo">
+                    <div class="logo-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <span class="logo-text">FileConverter</span>
+                </div>
+
+                <!-- Navigation Menu -->
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">Ana Sayfa</a></li>
+                    <li><a href="converter.html" class="nav-link">Dönüştürücü</a></li>
+                    <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+                    <li><a href="pricing.html" class="nav-link">Fiyatlandırma</a></li>
+                </ul>
+
+                <!-- User Menu -->
+                <div class="nav-auth">
+                    <div class="user-menu">
+                        <div class="user-profile" id="user-profile-btn">
+                            <div class="user-avatar">
+                                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop&crop=face" alt="Kullanıcı">
+                            </div>
+                            <span class="user-name">Ahmet Yılmaz</span>
+                            <svg class="dropdown-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="6,9 12,15 18,9"/>
+                            </svg>
+                        </div>
+                        
+                        <div class="user-dropdown" id="user-dropdown">
+                            <a href="profile.html" class="dropdown-item active">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                    <circle cx="12" cy="7" r="4"/>
+                                </svg>
+                                Profil Ayarları
+                            </a>
+                            <a href="dashboard.html" class="dropdown-item">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                                    <line x1="9" y1="9" x2="15" y2="9"/>
+                                    <line x1="9" y1="13" x2="15" y2="13"/>
+                                </svg>
+                                Dashboard
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a href="#logout" class="dropdown-item logout">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                                    <polyline points="16,17 21,12 16,7"/>
+                                    <line x1="21" y1="12" x2="9" y2="12"/>
+                                </svg>
+                                Çıkış Yap
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mobile Menu Toggle -->
+                <button class="mobile-toggle" aria-label="Menüyü aç/kapat">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Profile Section -->
+    <main class="profile-main">
+        <div class="container">
+            <!-- Page Header -->
+            <div class="profile-header">
+                <div class="header-content">
+                    <h1 class="profile-title">
+                        <span class="text-gradient">Profil</span> Ayarları
+                    </h1>
+                    <p class="profile-subtitle">
+                        Hesap bilgilerinizi güncelleyin ve güvenlik ayarlarınızı yönetin
+                    </p>
+                </div>
+                
+                <div class="header-actions">
+                    <a href="dashboard.html" class="back-btn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M19 12H5M12 19l-7-7 7-7"/>
+                        </svg>
+                        Dashboard'a Dön
+                    </a>
+                </div>
+            </div>
+
+            <!-- Profile Content -->
+            <div class="profile-content">
+                <!-- Profile Navigation -->
+                <div class="profile-nav">
+                    <div class="nav-tabs">
+                        <button class="nav-tab active" data-tab="general">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                <circle cx="12" cy="7" r="4"/>
+                            </svg>
+                            Genel Bilgiler
+                        </button>
+                        
+                        <button class="nav-tab" data-tab="security">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                                <circle cx="12" cy="16" r="1"/>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                            </svg>
+                            Güvenlik
+                        </button>
+                        
+                        <button class="nav-tab" data-tab="subscription">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+                                <line x1="8" y1="21" x2="16" y2="21"/>
+                                <line x1="12" y1="17" x2="12" y2="21"/>
+                            </svg>
+                            Abonelik
+                        </button>
+                        
+                        <button class="nav-tab" data-tab="preferences">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="3"/>
+                                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1 1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                            </svg>
+                            Tercihler
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tab Content -->
+                <div class="profile-tabs">
+                    <!-- General Information Tab -->
+                    <div class="tab-content active" id="general-tab">
+                        <div class="tab-section">
+                            <div class="section-header">
+                                <h2 class="section-title">Profil Bilgileri</h2>
+                                <p class="section-description">
+                                    Kişisel bilgilerinizi ve profil resminizi güncelleyin
+                                </p>
+                            </div>
+
+                            <form class="profile-form" id="general-form">
+                                <!-- Profile Picture -->
+                                <div class="profile-picture-section">
+                                    <div class="current-picture">
+                                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=120&h=120&fit=crop&crop=face" alt="Profil Resmi" id="profile-image">
+                                        <div class="picture-overlay">
+                                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                                                <circle cx="12" cy="13" r="4"/>
+                                            </svg>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="picture-actions">
+                                        <input type="file" id="profile-upload" accept="image/*" style="display: none;">
+                                        <button type="button" class="upload-btn" onclick="document.getElementById('profile-upload').click();">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                                <polyline points="17,8 12,3 7,8"/>
+                                                <line x1="12" y1="3" x2="12" y2="15"/>
+                                            </svg>
+                                            Resim Yükle
+                                        </button>
+                                        <button type="button" class="remove-btn" id="remove-picture-btn">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <polyline points="3,6 5,6 21,6"/>
+                                                <path d="M19,6v14a2 2 0 0 1-2,2H7a2 2 0 0 1-2-2V6m3,0V4a2 2 0 0 1,2-2h4a2 2 0 0 1,2,2v2"/>
+                                            </svg>
+                                            Kaldır
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <!-- Personal Information -->
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label for="firstName" class="form-label">Ad</label>
+                                        <input type="text" id="firstName" name="firstName" class="form-input" value="Ahmet" required>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="lastName" class="form-label">Soyad</label>
+                                        <input type="text" id="lastName" name="lastName" class="form-input" value="Yılmaz" required>
+                                    </div>
+
+                                    <div class="form-group full-width">
+                                        <label for="email" class="form-label">E-posta Adresi</label>
+                                        <input type="email" id="email" name="email" class="form-input" value="ahmet@email.com" required>
+                                        <div class="email-status verified">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <polyline points="20,6 9,17 4,12"/>
+                                            </svg>
+                                            E-posta doğrulandı
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="phone" class="form-label">Telefon (Opsiyonel)</label>
+                                        <input type="tel" id="phone" name="phone" class="form-input" value="+90 555 123 45 67">
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="company" class="form-label">Şirket (Opsiyonel)</label>
+                                        <input type="text" id="company" name="company" class="form-input" value="ABC Teknoloji">
+                                    </div>
+
+                                    <div class="form-group full-width">
+                                        <label for="bio" class="form-label">Hakkımda (Opsiyonel)</label>
+                                        <textarea id="bio" name="bio" class="form-textarea" rows="4" placeholder="Kısa bir açıklama yazın...">Frontend developer ve tasarım meraklısı. Teknoloji ve inovasyon tutkusu.</textarea>
+                                    </div>
+                                </div>
+
+                                <div class="form-actions">
+                                    <button type="submit" class="save-btn">
+                                        <span class="btn-text">Değişiklikleri Kaydet</span>
+                                        <span class="btn-loader" style="display: none;">
+                                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <path d="M21 12a9 9 0 11-6.219-8.56"/>
+                                            </svg>
+                                        </span>
+                                    </button>
+                                    <button type="button" class="cancel-btn">İptal</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Security Tab -->
+                    <div class="tab-content" id="security-tab">
+                        <div class="tab-section">
+                            <div class="section-header">
+                                <h2 class="section-title">Şifre ve Güvenlik</h2>
+                                <p class="section-description">
+                                    Hesabınızın güvenliğini sağlamak için şifrenizi güncelleyin
+                                </p>
+                            </div>
+
+                            <!-- Password Change Form -->
+                            <form class="security-form" id="password-form">
+                                <div class="form-group">
+                                    <label for="currentPassword" class="form-label">Mevcut Şifre</label>
+                                    <div class="password-input">
+                                        <input type="password" id="currentPassword" name="currentPassword" class="form-input" required>
+                                        <button type="button" class="password-toggle" data-target="currentPassword">
+                                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                                <circle cx="12" cy="12" r="3"/>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="newPassword" class="form-label">Yeni Şifre</label>
+                                    <div class="password-input">
+                                        <input type="password" id="newPassword" name="newPassword" class="form-input" required>
+                                        <button type="button" class="password-toggle" data-target="newPassword">
+                                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                                <circle cx="12" cy="12" r="3"/>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                    <div class="password-strength" id="password-strength">
+                                        <div class="strength-bar">
+                                            <div class="strength-fill"></div>
+                                        </div>
+                                        <span class="strength-text">Şifre gücü</span>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="confirmPassword" class="form-label">Yeni Şifre (Tekrar)</label>
+                                    <div class="password-input">
+                                        <input type="password" id="confirmPassword" name="confirmPassword" class="form-input" required>
+                                        <button type="button" class="password-toggle" data-target="confirmPassword">
+                                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                                <circle cx="12" cy="12" r="3"/>
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="password-requirements">
+                                    <p class="requirements-title">Şifre gereksinimleri:</p>
+                                    <ul class="requirements-list">
+                                        <li class="requirement" data-requirement="length">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <polyline points="20,6 9,17 4,12"/>
+                                            </svg>
+                                            En az 8 karakter
+                                        </li>
+                                        <li class="requirement" data-requirement="uppercase">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <polyline points="20,6 9,17 4,12"/>
+                                            </svg>
+                                            En az bir büyük harf
+                                        </li>
+                                        <li class="requirement" data-requirement="lowercase">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <polyline points="20,6 9,17 4,12"/>
+                                            </svg>
+                                            En az bir küçük harf
+                                        </li>
+                                        <li class="requirement" data-requirement="number">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <polyline points="20,6 9,17 4,12"/>
+                                            </svg>
+                                            En az bir rakam
+                                        </li>
+                                    </ul>
+                                </div>
+
+                                <div class="form-actions">
+                                    <button type="submit" class="save-btn">
+                                        <span class="btn-text">Şifreyi Güncelle</span>
+                                        <span class="btn-loader" style="display: none;">
+                                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <path d="M21 12a9 9 0 11-6.219-8.56"/>
+                                            </svg>
+                                        </span>
+                                    </button>
+                                </div>
+                            </form>
+
+                            <!-- Two-Factor Authentication -->
+                            <div class="security-section">
+                                <div class="section-header">
+                                    <h3 class="section-subtitle">İki Faktörlü Doğrulama</h3>
+                                    <p class="section-description">
+                                        Hesabınızı ekstra güvenlik katmanı ile koruyun
+                                    </p>
+                                </div>
+
+                                <div class="two-factor-card">
+                                    <div class="two-factor-content">
+                                        <div class="two-factor-icon">
+                                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                                            </svg>
+                                        </div>
+                                        <div class="two-factor-info">
+                                            <h4 class="two-factor-title">SMS Doğrulama</h4>
+                                            <p class="two-factor-description">
+                                                Giriş yaparken telefonunuza SMS ile kod gönderilir
+                                            </p>
+                                            <div class="two-factor-status disabled">
+                                                <span class="status-text">Devre dışı</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <button class="enable-btn" id="enable-2fa-btn">
+                                        Etkinleştir
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Login Sessions -->
+                            <div class="security-section">
+                                <div class="section-header">
+                                    <h3 class="section-subtitle">Aktif Oturumlar</h3>
+                                    <p class="section-description">
+                                        Hesabınıza erişim sağlayan tüm cihazları kontrol edin
+                                    </p>
+                                </div>
+
+                                <div class="sessions-list">
+                                    <div class="session-item current">
+                                        <div class="session-info">
+                                            <div class="device-icon">
+                                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+                                                    <line x1="8" y1="21" x2="16" y2="21"/>
+                                                    <line x1="12" y1="17" x2="12" y2="21"/>
+                                                </svg>
+                                            </div>
+                                            <div class="session-details">
+                                                <h4 class="device-name">Windows PC - Chrome</h4>
+                                                <p class="session-meta">İstanbul, Türkiye • Şu anda aktif</p>
+                                                <span class="session-time">Son giriş: Az önce</span>
+                                            </div>
+                                        </div>
+                                        <span class="current-badge">Mevcut Oturum</span>
+                                    </div>
+
+                                    <div class="session-item">
+                                        <div class="session-info">
+                                            <div class="device-icon">
+                                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                    <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
+                                                    <line x1="12" y1="18" x2="12.01" y2="18"/>
+                                                </svg>
+                                            </div>
+                                            <div class="session-details">
+                                                <h4 class="device-name">iPhone - Safari</h4>
+                                                <p class="session-meta">İstanbul, Türkiye</p>
+                                                <span class="session-time">Son giriş: 2 saat önce</span>
+                                            </div>
+                                        </div>
+                                        <button class="terminate-btn" data-session="mobile">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <line x1="18" y1="6" x2="6" y2="18"/>
+                                                <line x1="6" y1="6" x2="18" y2="18"/>
+                                            </svg>
+                                            Sonlandır
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <button class="terminate-all-btn">
+                                    Diğer Tüm Oturumları Sonlandır
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Subscription Tab -->
+                    <div class="tab-content" id="subscription-tab">
+                        <div class="tab-section">
+                            <div class="section-header">
+                                <h2 class="section-title">Abonelik Yönetimi</h2>
+                                <p class="section-description">
+                                    Mevcut planınızı görüntüleyin ve aboneliğinizi yönetin
+                                </p>
+                            </div>
+
+                            <!-- Current Plan -->
+                            <div class="current-plan-card">
+                                <div class="plan-header">
+                                    <div class="plan-info">
+                                        <h3 class="plan-name">Pro Plan</h3>
+                                        <p class="plan-description">Profesyonel kullanım için ideal</p>
+                                        <div class="plan-price">
+                                            <span class="price">₺29</span>
+                                            <span class="period">/ay</span>
+                                        </div>
+                                    </div>
+                                    <div class="plan-badge active">Aktif Plan</div>
+                                </div>
+
+                                <div class="plan-features">
+                                    <div class="feature-item">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="20,6 9,17 4,12"/>
+                                        </svg>
+                                        Sınırsız dönüştürme
+                                    </div>
+                                    <div class="feature-item">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="20,6 9,17 4,12"/>
+                                        </svg>
+                                        10 GB bulut depolama
+                                    </div>
+                                    <div class="feature-item">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="20,6 9,17 4,12"/>
+                                        </svg>
+                                        Öncelikli destek
+                                    </div>
+                                    <div class="feature-item">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="20,6 9,17 4,12"/>
+                                        </svg>
+                                        Toplu dönüştürme
+                                    </div>
+                                </div>
+
+                                <div class="plan-actions">
+                                    <a href="pricing.html" class="upgrade-btn">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <line x1="12" y1="5" x2="12" y2="19"/>
+                                            <line x1="5" y1="12" x2="19" y2="12"/>
+                                        </svg>
+                                        Plan Yükselt
+                                    </a>
+                                    <button class="cancel-subscription-btn">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <line x1="18" y1="6" x2="6" y2="18"/>
+                                            <line x1="6" y1="6" x2="18" y2="18"/>
+                                        </svg>
+                                        Aboneliği İptal Et
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Billing Information -->
+                            <div class="billing-info">
+                                <div class="section-header">
+                                    <h3 class="section-subtitle">Fatura Bilgileri</h3>
+                                </div>
+
+                                <div class="billing-details">
+                                    <div class="billing-item">
+                                        <span class="billing-label">Sonraki fatura tarihi:</span>
+                                        <span class="billing-value">15 Kasım 2024</span>
+                                    </div>
+                                    <div class="billing-item">
+                                        <span class="billing-label">Fatura tutarı:</span>
+                                        <span class="billing-value">₺29.00</span>
+                                    </div>
+                                    <div class="billing-item">
+                                        <span class="billing-label">Ödeme yöntemi:</span>
+                                        <span class="billing-value">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+                                                <line x1="1" y1="10" x2="23" y2="10"/>
+                                            </svg>
+                                            **** **** **** 1234
+                                        </span>
+                                    </div>
+                                </div>
+
+                                <button class="update-payment-btn">
+                                    Ödeme Yöntemini Güncelle
+                                </button>
+                            </div>
+
+                            <!-- Usage Stats -->
+                            <div class="usage-stats">
+                                <div class="section-header">
+                                    <h3 class="section-subtitle">Bu Ay Kullanım</h3>
+                                </div>
+
+                                <div class="stats-grid">
+                                    <div class="stat-item">
+                                        <div class="stat-icon">
+                                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                                <polyline points="14,2 14,8 20,8"/>
+                                                <line x1="16" y1="13" x2="8" y2="13"/>
+                                                <line x1="16" y1="17" x2="8" y2="17"/>
+                                                <polyline points="10,9 9,9 8,9"/>
+                                            </svg>
+                                        </div>
+                                        <div class="stat-content">
+                                            <span class="stat-number">142</span>
+                                            <span class="stat-label">Dönüştürme</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="stat-item">
+                                        <div class="stat-icon">
+                                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                                                <polyline points="3.27,6.96 12,12.01 20.73,6.96"/>
+                                                <line x1="12" y1="22.08" x2="12" y2="12"/>
+                                            </svg>
+                                        </div>
+                                        <div class="stat-content">
+                                            <span class="stat-number">2.4 GB</span>
+                                            <span class="stat-label">Depolama Kullanılan</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Preferences Tab -->
+                    <div class="tab-content" id="preferences-tab">
+                        <div class="tab-section">
+                            <div class="section-header">
+                                <h2 class="section-title">Uygulama Tercihleri</h2>
+                                <p class="section-description">
+                                    Uygulamayı kendinize göre özelleştirin
+                                </p>
+                            </div>
+
+                            <form class="preferences-form" id="preferences-form">
+                                <!-- Language Settings -->
+                                <div class="preference-group">
+                                    <h3 class="group-title">Dil ve Bölge</h3>
+                                    
+                                    <div class="form-group">
+                                        <label for="language" class="form-label">Dil</label>
+                                        <select id="language" name="language" class="form-select">
+                                            <option value="tr" selected>Türkçe</option>
+                                            <option value="en">English</option>
+                                            <option value="de">Deutsch</option>
+                                            <option value="fr">Français</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label for="timezone" class="form-label">Saat Dilimi</label>
+                                        <select id="timezone" name="timezone" class="form-select">
+                                            <option value="Europe/Istanbul" selected>İstanbul (UTC+3)</option>
+                                            <option value="Europe/London">Londra (UTC+0)</option>
+                                            <option value="America/New_York">New York (UTC-5)</option>
+                                            <option value="Asia/Tokyo">Tokyo (UTC+9)</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <!-- Notification Settings -->
+                                <div class="preference-group">
+                                    <h3 class="group-title">Bildirimler</h3>
+                                    
+                                    <div class="preference-item">
+                                        <div class="preference-info">
+                                            <h4 class="preference-title">E-posta Bildirimleri</h4>
+                                            <p class="preference-description">Dönüştürme tamamlandığında e-posta alın</p>
+                                        </div>
+                                        <label class="toggle-switch">
+                                            <input type="checkbox" name="emailNotifications" checked>
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                    </div>
+
+                                    <div class="preference-item">
+                                        <div class="preference-info">
+                                            <h4 class="preference-title">Pazarlama E-postaları</h4>
+                                            <p class="preference-description">Yeni özellikler ve özel teklifler hakkında bilgi alın</p>
+                                        </div>
+                                        <label class="toggle-switch">
+                                            <input type="checkbox" name="marketingEmails">
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                    </div>
+
+                                    <div class="preference-item">
+                                        <div class="preference-info">
+                                            <h4 class="preference-title">Güvenlik Uyarıları</h4>
+                                            <p class="preference-description">Şüpheli aktiviteler için güvenlik bildirimleri</p>
+                                        </div>
+                                        <label class="toggle-switch">
+                                            <input type="checkbox" name="securityAlerts" checked>
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- Default Settings -->
+                                <div class="preference-group">
+                                    <h3 class="group-title">Varsayılan Ayarlar</h3>
+                                    
+                                    <div class="form-group">
+                                        <label for="defaultQuality" class="form-label">Varsayılan Kalite</label>
+                                        <select id="defaultQuality" name="defaultQuality" class="form-select">
+                                            <option value="high" selected>Yüksek Kalite</option>
+                                            <option value="medium">Orta Kalite</option>
+                                            <option value="low">Düşük Kalite (Hızlı)</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="preference-item">
+                                        <div class="preference-info">
+                                            <h4 class="preference-title">Otomatik İndirme</h4>
+                                            <p class="preference-description">Dönüştürme tamamlandığında dosyayı otomatik indir</p>
+                                        </div>
+                                        <label class="toggle-switch">
+                                            <input type="checkbox" name="autoDownload" checked>
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                    </div>
+
+                                    <div class="preference-item">
+                                        <div class="preference-info">
+                                            <h4 class="preference-title">Geçmiş Temizleme</h4>
+                                            <p class="preference-description">30 gün sonra dönüştürme geçmişini otomatik temizle</p>
+                                        </div>
+                                        <label class="toggle-switch">
+                                            <input type="checkbox" name="autoCleanHistory">
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- Privacy Settings -->
+                                <div class="preference-group">
+                                    <h3 class="group-title">Gizlilik</h3>
+                                    
+                                    <div class="preference-item">
+                                        <div class="preference-info">
+                                            <h4 class="preference-title">Kullanım İstatistikleri</h4>
+                                            <p class="preference-description">Uygulamayı geliştirmemize yardımcı olmak için anonim kullanım verileri paylaşın</p>
+                                        </div>
+                                        <label class="toggle-switch">
+                                            <input type="checkbox" name="usageStats" checked>
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                    </div>
+
+                                    <div class="preference-item">
+                                        <div class="preference-info">
+                                            <h4 class="preference-title">Dosya Metadata'sı</h4>
+                                            <p class="preference-description">Dönüştürülen dosyalardaki metadata bilgilerini koru</p>
+                                        </div>
+                                        <label class="toggle-switch">
+                                            <input type="checkbox" name="keepMetadata">
+                                            <span class="toggle-slider"></span>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="form-actions">
+                                    <button type="submit" class="save-btn">
+                                        <span class="btn-text">Tercihleri Kaydet</span>
+                                        <span class="btn-loader" style="display: none;">
+                                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                                <path d="M21 12a9 9 0 11-6.219-8.56"/>
+                                            </svg>
+                                        </span>
+                                    </button>
+                                    <button type="button" class="reset-btn">Varsayılanlara Sıfırla</button>
+                                </div>
+                            </form>
+
+                            <!-- Danger Zone -->
+                            <div class="danger-zone">
+                                <div class="section-header">
+                                    <h3 class="danger-title">Tehlikeli Bölge</h3>
+                                    <p class="section-description">
+                                        Bu işlemler geri alınamaz. Dikkatli olun.
+                                    </p>
+                                </div>
+
+                                <div class="danger-actions">
+                                    <button class="danger-btn" id="clear-data-btn">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="3,6 5,6 21,6"/>
+                                            <path d="M19,6v14a2 2 0 0 1-2,2H7a2 2 0 0 1-2-2V6m3,0V4a2 2 0 0 1,2-2h4a2 2 0 0 1,2,2v2"/>
+                                        </svg>
+                                        Tüm Verileri Temizle
+                                    </button>
+                                    
+                                    <button class="danger-btn" id="delete-account-btn">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6h14zM10 11v6M14 11v6"/>
+                                        </svg>
+                                        Hesabı Sil
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Confirmation Modal -->
+    <div class="modal-overlay" id="confirmation-modal" style="display: none;">
+        <div class="modal-content confirmation-modal">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modal-title">İşlemi Onayla</h3>
+                <button class="modal-close" id="modal-close-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+            
+            <div class="modal-body">
+                <div class="confirmation-icon">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                        <line x1="12" y1="9" x2="12" y2="13"/>
+                        <line x1="12" y1="17" x2="12.01" y2="17"/>
+                    </svg>
+                </div>
+                <p class="confirmation-message" id="modal-message">
+                    Bu işlemi gerçekleştirmek istediğinizden emin misiniz?
+                </p>
+            </div>
+            
+            <div class="modal-footer">
+                <button class="btn-secondary" id="modal-cancel-btn">İptal</button>
+                <button class="btn-danger" id="modal-confirm-btn">Onayla</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Background Decorations -->
+    <div class="bg-decoration bg-circle-1"></div>
+    <div class="bg-decoration bg-circle-2"></div>
+    <div class="bg-decoration bg-circle-3"></div>
+
+    <script src="assets/profile.js"></script>
+</body>
+</html>

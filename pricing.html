@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fiyatlandırma - FileConverter</title>
+    <meta name="description" content="FileConverter fiyatlandırma planları. Ücretsiz başlayın veya premium özelliklerle sınırsız dönüştürme yapın.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <!-- Logo -->
+                <div class="nav-logo">
+                    <div class="logo-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <span class="logo-text">FileConverter</span>
+                </div>
+
+                <!-- Navigation Menu -->
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">Ana Sayfa</a></li>
+                    <li><a href="converter.html" class="nav-link">Dönüştürücü</a></li>
+                    <li><a href="pricing.html" class="nav-link active">Fiyatlandırma</a></li>
+                    <li><a href="#about" class="nav-link">Hakkımızda</a></li>
+                    <li><a href="#contact" class="nav-link">İletişim</a></li>
+                </ul>
+
+                <!-- Auth Buttons -->
+                <div class="nav-auth">
+                    <a href="login.html" class="auth-link">Giriş Yap</a>
+                    <a href="register.html" class="auth-button">Ücretsiz Başla</a>
+                </div>
+
+                <!-- Mobile Menu Toggle -->
+                <button class="mobile-toggle" aria-label="Menüyü aç/kapat">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Pricing Section -->
+    <main class="pricing-main">
+        <div class="container">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1 class="page-title">Sizin İçin <span class="text-gradient">Mükemmel Plan</span></h1>
+                <p class="page-subtitle">Ücretsiz başlayın, ihtiyacınıza göre yükseltin. Her zaman iptal edebilirsiniz.</p>
+                
+                <!-- Billing Toggle -->
+                <div class="billing-toggle">
+                    <span class="toggle-label">Aylık</span>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="billing-period">
+                        <span class="toggle-slider"></span>
+                    </label>
+                    <span class="toggle-label">
+                        Yıllık 
+                        <span class="discount-badge">%20 İndirim</span>
+                    </span>
+                </div>
+            </div>
+
+            <!-- Pricing Cards -->
+            <div class="pricing-grid">
+                <!-- Free Plan -->
+                <div class="pricing-card free-plan">
+                    <div class="plan-header">
+                        <div class="plan-badge">Ücretsiz</div>
+                        <h3 class="plan-name">Starter</h3>
+                        <p class="plan-description">Başlamak için mükemmel</p>
+                        <div class="plan-price">
+                            <span class="price-currency">₺</span>
+                            <span class="price-amount">0</span>
+                            <span class="price-period">/ay</span>
+                        </div>
+                    </div>
+
+                    <div class="plan-features">
+                        <div class="feature-item">
+                            <svg class="feature-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20,6 9,17 4,12"/>
+                            </svg>
+                            <span>Aylık 2 dönüştürme</span>
+                        </div>
+                        <div class="feature-item">
+                            <svg class="feature-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20,6 9,17 4,12"/>
+                            </svg>
+                            <span>Temel format desteği</span>
+                        </div>
+                        <div class="feature-item">
+                            <svg class="feature-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20,6 9,17 4,12"/>
+                            </svg>
+                            <span>Maksimum 10MB dosya boyutu</span>
+                        </div>
+                        <div class="feature-item">
+                            <svg class="feature-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20,6 9,17 4,12"/>
+                            </svg>
+                            <span>E-posta desteği</span>
+                        </div>
+                        <div class="feature-item disabled">
+                            <svg class="feature-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="18" y1="6" x2="6" y2="18"/>
+                                <line x1="6" y1="6" x2="18" y2="18"/>
+                            </svg>
+                            <span>Toplu dönüştürme</span>
+                        </div>
+                        <div class="feature-item disabled">
+                            <svg class="feature-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="18" y1="6" x2="6" y2="18"/>
+                                <line x1="6" y1="6" x2="18" y2="18"/>
+                            </svg>
+                            <span>API erişimi</span>
+                        </div>
+                    </div>
+
+                    <div class="plan-action">
+                        <a href="register.html" class="plan-button secondary">
+                            Ücretsiz Başla
+                        </a>
+                        <p class="plan-note">Kredi kartı gerektirmez</p>
+                    </div>
+                </div>
+
+                <!-- Pro Plan -->
+                <div class="pricing-card pro-plan popular">
+                    <div class="popular-badge">En Popüler</div>
+                    <div class="plan-header">
+                        <div class="plan-badge">Pro</div>
+                        <h3 class="plan-name">Professional</h3>
+                        <p class="plan-description">Profesyoneller için ideal</p>
+                        <div class="plan-price">
+                            <span class="price-currency">₺</span>
+                            <span class="price-amount monthly">49</span>
+                            <span class="price-amount yearly" style="display: none;">39</span>
+                            <span class="price-period">/ay</span>
+                        </div>
+                        <div class="original-price yearly" style="display: none;">
+                            <span>₺588/yıl yerine ₺468/yıl</span>
+                        </div>
+                    </div>
+
+                    <div class="plan-features">
+                        <div class="feature-item">
+                            <svg class="feature-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20,6 9,17 4,12"/>
+                            </svg>
+                            <span>Sınırsız dönüştürme</span>
+                        </div>
+                        <div class="feature-item">
+                            <svg class="feature-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20,6 9,17 4,12"/>
+                            </svg>
+                            <span>50+ format desteği</span>
+                        </div>
+                        <div class="feature-item">
+                            <svg class="feature-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20,6 9,17 4,12"/>
+                            </svg>
+                            <span>Maksimum 500MB dosya boyutu</span>
+                        </div>
+                        <div class="feature-item">
+                            <svg class="feature-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20,6 9,17 4,12"/>
+                            </svg>
+                            <span>Toplu dönüştürme (10 dosyaya kadar)</span>
+                        </div>
+                        <div class="feature-item">
+                            <svg class="feature-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20,6 9,17 4,12"/>
+                            </svg>
+                            <span>Öncelikli destek</span>
+                        </div>
+                        <div class="feature-item">
+                            <svg class="feature-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20,6 9,17 4,12"/>
+                            </svg>
+                            <span>Dosya geçmişi (30 gün)</span>
+                        </div>
+                    </div>
+
+                    <div class="plan-action">
+                        <a href="register.html?plan=pro" class="plan-button primary">
+                            Pro'ya Yükselt
+                        </a>
+                        <p class="plan-note">14 gün ücretsiz deneme</p>
+                    </div>
+                </div>
+
+                <!-- Business Plan -->
+                <div class="pricing-card business-plan">
+                    <div class="plan-header">
+                        <div class="plan-badge">Business</div>
+                        <h3 class="plan-name">Enterprise</h3>
+                        <p class="plan-description">Büyük takımlar için</p>
+                        <div class="plan-price">
+                            <span class="price-currency">₺</span>
+                            <span class="price-amount monthly">149</span>
+                            <span class="price-amount yearly" style="display: none;">119</span>
+                            <span class="price-period">/ay</span>
+                        </div>
+                        <div class="original-price yearly" style="display: none;">
+                            <span>₺1788/yıl yerine ₺1428/yıl</span>
+                        </div>
+                    </div>
+
+                    <div class="plan-features">
+                        <div class="feature-item">
+                            <svg class="feature-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20,6 9,17 4,12"/>
+                            </svg>
+                            <span>Sınırsız dönüştürme</span>
+                        </div>
+                        <div class="feature-item">
+                            <svg class="feature-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20,6 9,17 4,12"/>
+                            </svg>
+                            <span>Tüm format desteği</span>
+                        </div>
+                        <div class="feature-item">
+                            <svg class="feature-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20,6 9,17 4,12"/>
+                            </svg>
+                            <span>Maksimum 2GB dosya boyutu</span>
+                        </div>
+                        <div class="feature-item">
+                            <svg class="feature-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20,6 9,17 4,12"/>
+                            </svg>
+                            <span>Sınırsız toplu dönüştürme</span>
+                        </div>
+                        <div class="feature-item">
+                            <svg class="feature-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20,6 9,17 4,12"/>
+                            </svg>
+                            <span>API erişimi</span>
+                        </div>
+                        <div class="feature-item">
+                            <svg class="feature-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20,6 9,17 4,12"/>
+                            </svg>
+                            <span>7/24 telefon desteği</span>
+                        </div>
+                    </div>
+
+                    <div class="plan-action">
+                        <a href="#contact" class="plan-button secondary">
+                            İletişime Geç
+                        </a>
+                        <p class="plan-note">Özel fiyatlandırma</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feature Comparison -->
+            <div class="feature-comparison">
+                <h2 class="comparison-title">Özellik Karşılaştırması</h2>
+                <div class="comparison-table">
+                    <div class="table-header">
+                        <div class="table-cell feature-header">Özellikler</div>
+                        <div class="table-cell plan-header">Starter</div>
+                        <div class="table-cell plan-header featured">Professional</div>
+                        <div class="table-cell plan-header">Enterprise</div>
+                    </div>
+
+                    <div class="table-row">
+                        <div class="table-cell feature-name">Aylık Dönüştürme Limiti</div>
+                        <div class="table-cell">50</div>
+                        <div class="table-cell featured">Sınırsız</div>
+                        <div class="table-cell">Sınırsız</div>
+                    </div>
+
+                    <div class="table-row">
+                        <div class="table-cell feature-name">Maksimum Dosya Boyutu</div>
+                        <div class="table-cell">10MB</div>
+                        <div class="table-cell featured">500MB</div>
+                        <div class="table-cell">2GB</div>
+                    </div>
+
+                    <div class="table-row">
+                        <div class="table-cell feature-name">Toplu Dönüştürme</div>
+                        <div class="table-cell">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E53E3E" stroke-width="2">
+                                <line x1="18" y1="6" x2="6" y2="18"/>
+                                <line x1="6" y1="6" x2="18" y2="18"/>
+                            </svg>
+                        </div>
+                        <div class="table-cell featured">10 dosya</div>
+                        <div class="table-cell">Sınırsız</div>
+                    </div>
+
+                    <div class="table-row">
+                        <div class="table-cell feature-name">API Erişimi</div>
+                        <div class="table-cell">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E53E3E" stroke-width="2">
+                                <line x1="18" y1="6" x2="6" y2="18"/>
+                                <line x1="6" y1="6" x2="18" y2="18"/>
+                            </svg>
+                        </div>
+                        <div class="table-cell featured">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E53E3E" stroke-width="2">
+                                <line x1="18" y1="6" x2="6" y2="18"/>
+                                <line x1="6" y1="6" x2="18" y2="18"/>
+                            </svg>
+                        </div>
+                        <div class="table-cell">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#38A169" stroke-width="2">
+                                <polyline points="20,6 9,17 4,12"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="table-row">
+                        <div class="table-cell feature-name">Dosya Geçmişi</div>
+                        <div class="table-cell">7 gün</div>
+                        <div class="table-cell featured">30 gün</div>
+                        <div class="table-cell">90 gün</div>
+                    </div>
+
+                    <div class="table-row">
+                        <div class="table-cell feature-name">Destek</div>
+                        <div class="table-cell">E-posta</div>
+                        <div class="table-cell featured">Öncelikli</div>
+                        <div class="table-cell">7/24 Telefon</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ Section -->
+            <div class="pricing-faq">
+                <h2 class="faq-title">Sık Sorulan Sorular</h2>
+                <div class="faq-grid">
+                    <div class="faq-item">
+                        <h3 class="faq-question">
+                            Ücretsiz plan ne kadar süre kullanabilirim?
+                            <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="6,9 12,15 18,9"/>
+                            </svg>
+                        </h3>
+                        <div class="faq-answer">
+                            <p>Ücretsiz planı süresiz kullanabilirsiniz. Aylık 2 dönüştürme hakkınız her ay yenilenir.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3 class="faq-question">
+                            Planımı istediğim zaman değiştirebilir miyim?
+                            <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="6,9 12,15 18,9"/>
+                            </svg>
+                        </h3>
+                        <div class="faq-answer">
+                            <p>Evet, planınızı istediğiniz zaman yükseltebilir veya düşürebilirsiniz. Değişiklikler hemen geçerli olur.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3 class="faq-question">
+                            İptal ettiğimde verilerim ne olur?
+                            <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="6,9 12,15 18,9"/>
+                            </svg>
+                        </h3>
+                        <div class="faq-answer">
+                            <p>İptal sonrası dosya geçmişiniz planınıza göre belirlenen süre boyunca korunur. Sonrasında otomatik olarak silinir.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <h3 class="faq-question">
+                            Hangi ödeme yöntemlerini kabul ediyorsunuz?
+                            <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="6,9 12,15 18,9"/>
+                            </svg>
+                        </h3>
+                        <div class="faq-answer">
+                            <p>Kredi kartı, banka kartı ve PayPal ile ödeme yapabilirsiniz. Tüm ödemeler SSL ile güvence altındadır.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA Section -->
+            <div class="pricing-cta">
+                <div class="cta-content">
+                    <h2 class="cta-title">Hala Karar Veremediniz mi?</h2>
+                    <p class="cta-subtitle">14 gün ücretsiz deneme ile Professional planı risk almadan test edin</p>
+                    <div class="cta-actions">
+                        <a href="register.html?trial=true" class="cta-button primary large">
+                            <span>Ücretsiz Denemeyi Başlat</span>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M5 12h14M12 5l7 7-7 7"/>
+                            </svg>
+                        </a>
+                        <a href="#contact" class="cta-button secondary large">Satış Ekibiyle Konuş</a>
+                    </div>
+                    <p class="cta-note">✓ Kredi kartı gerektirmez ✓ İstediğiniz zaman iptal edin</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Background Decorations -->
+    <div class="bg-decoration bg-circle-1"></div>
+    <div class="bg-decoration bg-circle-2"></div>
+    <div class="bg-decoration bg-circle-3"></div>
+
+    <script src="assets/pricing.js"></script>
+</body>
+</html>

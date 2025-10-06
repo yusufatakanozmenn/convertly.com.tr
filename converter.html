@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dosya Dönüştürücü - FileConverter</title>
+    <meta name="description" content="Hızlı ve güvenli dosya dönüştürme aracı. PDF, Word, Excel, resim ve video dosyalarınızı kolayca dönüştürün.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <!-- Logo -->
+                <div class="nav-logo">
+                    <div class="logo-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <span class="logo-text">FileConverter</span>
+                </div>
+
+                <!-- Navigation Menu -->
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">Ana Sayfa</a></li>
+                    <li><a href="converter.html" class="nav-link active">Dönüştürücü</a></li>
+                    <li><a href="#pricing" class="nav-link">Fiyatlandırma</a></li>
+                    <li><a href="#about" class="nav-link">Hakkımızda</a></li>
+                    <li><a href="#contact" class="nav-link">İletişim</a></li>
+                </ul>
+
+                <!-- Auth Buttons -->
+                <div class="nav-auth">
+                    <a href="login.html" class="auth-link">Giriş Yap</a>
+                    <a href="register.html" class="auth-button">Ücretsiz Başla</a>
+                </div>
+
+                <!-- Mobile Menu Toggle -->
+                <button class="mobile-toggle" aria-label="Menüyü aç/kapat">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Converter Section -->
+    <main class="converter-main">
+        <div class="container">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1 class="page-title">Dosya <span class="text-gradient">Dönüştürücü</span></h1>
+                <p class="page-subtitle">50+ dosya formatı desteği ile hızlı ve güvenli dönüştürme işlemi</p>
+            </div>
+
+            <!-- Converter Tool -->
+            <div class="converter-tool">
+                <!-- Upload Section -->
+                <div class="upload-section" id="upload-section">
+                    <div class="upload-area" id="upload-area">
+                        <div class="upload-content">
+                            <div class="upload-icon">
+                                <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                    <polyline points="17,8 12,3 7,8"/>
+                                    <line x1="12" y1="3" x2="12" y2="15"/>
+                                </svg>
+                            </div>
+                            <h3 class="upload-title">Dosyanızı buraya sürükleyin</h3>
+                            <p class="upload-subtitle">veya <span class="upload-link" id="file-select">dosya seçmek için tıklayın</span></p>
+                            <input type="file" id="file-input" multiple accept="*" style="display: none;">
+                            
+                            <!-- Format Support -->
+                            <div class="format-support">
+                                <div class="format-category">
+                                    <span class="category-title">Belgeler:</span>
+                                    <div class="format-list">
+                                        <span class="format-tag">PDF</span>
+                                        <span class="format-tag">DOC</span>
+                                        <span class="format-tag">DOCX</span>
+                                        <span class="format-tag">TXT</span>
+                                        <span class="format-tag">RTF</span>
+                                    </div>
+                                </div>
+                                <div class="format-category">
+                                    <span class="category-title">Elektronik Tablolar:</span>
+                                    <div class="format-list">
+                                        <span class="format-tag">XLS</span>
+                                        <span class="format-tag">XLSX</span>
+                                        <span class="format-tag">CSV</span>
+                                        <span class="format-tag">ODS</span>
+                                    </div>
+                                </div>
+                                <div class="format-category">
+                                    <span class="category-title">Resimler:</span>
+                                    <div class="format-list">
+                                        <span class="format-tag">JPG</span>
+                                        <span class="format-tag">PNG</span>
+                                        <span class="format-tag">GIF</span>
+                                        <span class="format-tag">BMP</span>
+                                        <span class="format-tag">WEBP</span>
+                                    </div>
+                                </div>
+                                <div class="format-category">
+                                    <span class="category-title">Videolar:</span>
+                                    <div class="format-list">
+                                        <span class="format-tag">MP4</span>
+                                        <span class="format-tag">AVI</span>
+                                        <span class="format-tag">MOV</span>
+                                        <span class="format-tag">MKV</span>
+                                        <span class="format-tag">+15 daha</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Processing Section -->
+                <div class="processing-section" id="processing-section" style="display: none;">
+                    <!-- File List -->
+                    <div class="file-list" id="file-list">
+                        <!-- Files will be dynamically added here -->
+                    </div>
+
+                    <!-- Conversion Options -->
+                    <div class="conversion-options">
+                        <div class="options-header">
+                            <h3 class="options-title">Dönüştürme Seçenekleri</h3>
+                            <button class="add-files-btn" id="add-more-files">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="12" y1="5" x2="12" y2="19"/>
+                                    <line x1="5" y1="12" x2="19" y2="12"/>
+                                </svg>
+                                Dosya Ekle
+                            </button>
+                        </div>
+
+                        <!-- Global Settings -->
+                        <div class="global-settings">
+                            <div class="setting-group">
+                                <label class="setting-label">Tüm Dosyalar İçin Hedef Format:</label>
+                                <select class="setting-select" id="global-format">
+                                    <option value="">Seçiniz...</option>
+                                    <optgroup label="Belgeler">
+                                        <option value="pdf">PDF</option>
+                                        <option value="docx">Word (DOCX)</option>
+                                        <option value="txt">Metin (TXT)</option>
+                                    </optgroup>
+                                    <optgroup label="Resimler">
+                                        <option value="jpg">JPEG</option>
+                                        <option value="png">PNG</option>
+                                        <option value="webp">WebP</option>
+                                    </optgroup>
+                                    <optgroup label="Videolar">
+                                        <option value="mp4">MP4</option>
+                                        <option value="avi">AVI</option>
+                                        <option value="mov">MOV</option>
+                                    </optgroup>
+                                </select>
+                            </div>
+
+                            <div class="setting-group">
+                                <label class="setting-label">Kalite:</label>
+                                <select class="setting-select" id="quality-setting">
+                                    <option value="high">Yüksek Kalite</option>
+                                    <option value="medium" selected>Orta Kalite</option>
+                                    <option value="low">Düşük Kalite (Hızlı)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="action-buttons">
+                            <button class="action-btn secondary" id="clear-all">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="3,6 5,6 21,6"/>
+                                    <path d="M19,6v14a2,2 0,0,1-2,2H7a2,2,0,0,1-2-2V6m3,0V4a2,2,0,0,1,2-2h4a2,2,0,0,1,2,2v2"/>
+                                </svg>
+                                Temizle
+                            </button>
+                            <button class="action-btn primary" id="start-conversion">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                                </svg>
+                                Dönüştürmeyi Başlat
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Results Section -->
+                <div class="results-section" id="results-section" style="display: none;">
+                    <div class="results-header">
+                        <h3 class="results-title">Dönüştürme Tamamlandı!</h3>
+                        <p class="results-subtitle">Dosyalarınız başarıyla dönüştürüldü</p>
+                    </div>
+
+                    <div class="results-list" id="results-list">
+                        <!-- Results will be dynamically added here -->
+                    </div>
+
+                    <div class="results-actions">
+                        <button class="action-btn primary" id="download-all">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                <polyline points="7,10 12,15 17,10"/>
+                                <line x1="12" y1="15" x2="12" y2="3"/>
+                            </svg>
+                            Tümünü İndir
+                        </button>
+                        <button class="action-btn secondary" id="new-conversion">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="1,4 1,10 7,10"/>
+                                <path d="M3.51,15a9,9,0,0,0,13.48,0,9,9,0,0,0,13.48,0"/>
+                            </svg>
+                            Yeni Dönüştürme
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features -->
+            <div class="converter-features">
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <polyline points="12,6 12,12 16,14"/>
+                        </svg>
+                    </div>
+                    <div class="feature-content">
+                        <h4 class="feature-title">Hızlı İşlem</h4>
+                        <p class="feature-description">Saniyeler içinde dönüştürme</p>
+                    </div>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                            <circle cx="12" cy="16" r="1"/>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                        </svg>
+                    </div>
+                    <div class="feature-content">
+                        <h4 class="feature-title">Güvenli</h4>
+                        <p class="feature-description">SSL şifreleme koruması</p>
+                    </div>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                        </svg>
+                    </div>
+                    <div class="feature-content">
+                        <h4 class="feature-title">Toplu İşlem</h4>
+                        <p class="feature-description">Birden fazla dosya desteği</p>
+                    </div>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                            <polyline points="9,22 9,12 15,12 15,22"/>
+                        </svg>
+                    </div>
+                    <div class="feature-content">
+                        <h4 class="feature-title">Ücretsiz</h4>
+                        <p class="feature-description">Aylık 50 dönüştürme</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Background Decorations -->
+    <div class="bg-decoration bg-circle-1"></div>
+    <div class="bg-decoration bg-circle-2"></div>
+    <div class="bg-decoration bg-circle-3"></div>
+
+    <script src="assets/converter.js"></script>
+</body>
+</html>

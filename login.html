@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giriş Yap - FileConverter</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #F8FAFF 0%, #E8F4FD 50%, #F8FAFF 100%);
+            color: #1A202C;
+            line-height: 1.6;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Animated background elements */
+        .bg-decoration {
+            position: fixed;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .bg-circle-1 {
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(135deg, rgba(26, 188, 156, 0.1) 0%, rgba(11, 61, 145, 0.05) 100%);
+            border-radius: 50%;
+            top: -150px;
+            right: -150px;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .bg-circle-2 {
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(135deg, rgba(11, 61, 145, 0.08) 0%, rgba(26, 188, 156, 0.04) 100%);
+            border-radius: 50%;
+            bottom: -100px;
+            left: -100px;
+            animation: float 6s ease-in-out infinite reverse;
+        }
+
+        .bg-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 25% 25%, rgba(26, 188, 156, 0.02) 1px, transparent 1px),
+                radial-gradient(circle at 75% 75%, rgba(11, 61, 145, 0.02) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        .container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .login-wrapper {
+            width: 100%;
+            max-width: 440px;
+            position: relative;
+        }
+
+        .login-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(11, 61, 145, 0.15);
+            padding: 48px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #1ABC9C 0%, #0B3D91 100%);
+        }
+
+        .logo-section {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+
+        .logo-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, #1ABC9C 0%, #0B3D91 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 16px;
+            box-shadow: 0 8px 32px rgba(26, 188, 156, 0.3);
+            animation: logoGlow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes logoGlow {
+            0% { box-shadow: 0 8px 32px rgba(26, 188, 156, 0.3); }
+            100% { box-shadow: 0 12px 40px rgba(26, 188, 156, 0.4); }
+        }
+
+        .logo-text {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            font-size: 28px;
+            background: linear-gradient(135deg, #1ABC9C 0%, #0B3D91 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .welcome-text {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 32px;
+            color: #1A202C;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .welcome-subtitle {
+            color: #4A5568;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .form-section {
+            margin-top: 40px;
+        }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 28px;
+        }
+
+        .input-label {
+            position: absolute;
+            top: 35%;
+            left: 20px;
+            transform: translateY(-50%);
+            color: #718096;
+            font-size: 16px;
+            font-weight: 500;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 20px 20px 20px 20px;
+            border: 2px solid rgba(226, 232, 240, 0.6);
+            border-radius: 16px;
+            font-size: 16px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            background: rgba(255, 255, 255, 0.8);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            z-index: 1;
+        }
+
+        .form-input:focus,
+        .form-input:not(:placeholder-shown) {
+            outline: none;
+            border-color: #1ABC9C;
+            background: #FFFFFF;
+            box-shadow: 0 0 0 4px rgba(26, 188, 156, 0.1);
+        }
+
+        .form-input:focus + .input-label,
+        .form-input:not(:placeholder-shown) + .input-label {
+            top: -12px;
+            left: 16px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #1ABC9C;
+            background: #FFFFFF;
+            padding: 0 8px;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 20px;
+            top: 40%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: #718096;
+            cursor: pointer;
+            padding: 4px;
+            border-radius: 6px;
+            transition: color 0.2s ease;
+            z-index: 3;
+        }
+
+        .password-toggle:hover {
+            color: #1ABC9C;
+        }
+
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+
+        .checkbox-wrapper {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .custom-checkbox {
+            position: relative;
+            width: 20px;
+            height: 20px;
+            margin-right: 12px;
+        }
+
+        .custom-checkbox input {
+            opacity: 0;
+            position: absolute;
+        }
+
+        .checkmark {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 20px;
+            height: 20px;
+            background: #FFFFFF;
+            border: 2px solid #E2E8F0;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .custom-checkbox input:checked + .checkmark {
+            background: linear-gradient(135deg, #1ABC9C 0%, #0B3D91 100%);
+            border-color: #1ABC9C;
+        }
+
+        .checkmark::after {
+            content: '';
+            position: absolute;
+            left: 6px;
+            top: 2px;
+            width: 4px;
+            height: 8px;
+            border: solid white;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .custom-checkbox input:checked + .checkmark::after {
+            opacity: 1;
+        }
+
+        .checkbox-label {
+            font-size: 14px;
+            font-weight: 500;
+            color: #4A5568;
+        }
+
+        .forgot-link {
+            color: #1ABC9C;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+        }
+
+        .forgot-link:hover {
+            color: #0B3D91;
+            text-decoration: underline;
+        }
+
+        .login-button {
+            width: 100%;
+            background: linear-gradient(135deg, #1ABC9C 0%, #0B3D91 100%);
+            color: white;
+            border: none;
+            border-radius: 16px;
+            padding: 20px;
+            font-size: 16px;
+            font-weight: 700;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 8px 32px rgba(26, 188, 156, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .login-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 40px rgba(26, 188, 156, 0.4);
+        }
+
+        .login-button:hover::before {
+            left: 100%;
+        }
+
+        .login-button:active {
+            transform: translateY(0);
+        }
+
+        .login-button:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .divider {
+            position: relative;
+            margin: 40px 0;
+            text-align: center;
+        }
+
+        .divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #E2E8F0, transparent);
+        }
+
+        .divider-text {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 0 20px;
+            color: #718096;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .social-login {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .social-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            border: 2px solid rgba(226, 232, 240, 0.6);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.8);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-size: 14px;
+            color: #4A5568;
+        }
+
+        .social-button:hover {
+            border-color: #1ABC9C;
+            background: #FFFFFF;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(26, 188, 156, 0.15);
+        }
+
+        .social-button svg {
+            margin-right: 8px;
+        }
+
+        .signup-section {
+            text-align: center;
+            padding-top: 24px;
+            border-top: 1px solid rgba(226, 232, 240, 0.6);
+        }
+
+        .signup-text {
+            font-size: 15px;
+            color: #4A5568;
+            font-weight: 500;
+        }
+
+        .signup-link {
+            color: #1ABC9C;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.2s ease;
+        }
+
+        .signup-link:hover {
+            color: #0B3D91;
+            text-decoration: underline;
+        }
+
+        .error-message {
+            color: #E53E3E;
+            font-size: 12px;
+            font-weight: 500;
+            margin-top: 8px;
+            opacity: 0;
+            transform: translateY(-4px);
+            transition: all 0.3s ease;
+        }
+
+        .error-message.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .form-input.error {
+            border-color: #E53E3E;
+            box-shadow: 0 0 0 4px rgba(229, 62, 62, 0.1);
+        }
+
+        /* Loading state */
+        .login-button.loading {
+            pointer-events: none;
+        }
+
+        .login-button.loading::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 20px;
+            height: 20px;
+            margin: -10px 0 0 -10px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top: 2px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .button-text {
+            transition: opacity 0.3s ease;
+        }
+
+        .login-button.loading .button-text {
+            opacity: 0;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 480px) {
+            .container {
+                padding: 16px;
+            }
+            
+            .login-card {
+                padding: 32px 24px;
+                border-radius: 20px;
+            }
+            
+            .welcome-text {
+                font-size: 28px;
+            }
+            
+            .logo-icon {
+                width: 56px;
+                height: 56px;
+                margin-right: 12px;
+            }
+            
+            .logo-text {
+                font-size: 24px;
+            }
+            
+            .form-options {
+                flex-direction: column;
+                gap: 16px;
+                align-items: flex-start;
+            }
+            
+            .social-login {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 375px) {
+            .form-input {
+                padding: 18px 16px;
+            }
+            
+            .login-button {
+                padding: 18px;
+            }
+        }
+
+        /* Focus states for accessibility */
+        .form-input:focus,
+        .login-button:focus,
+        .social-button:focus,
+        .forgot-link:focus,
+        .signup-link:focus {
+            outline: 2px solid #1ABC9C;
+            outline-offset: 2px;
+        }
+
+        /* Reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Decorations -->
+    <div class="bg-decoration bg-circle-1"></div>
+    <div class="bg-decoration bg-circle-2"></div>
+    <div class="bg-decoration bg-grid"></div>
+
+    <div class="container">
+        <div class="login-wrapper">
+            <div class="login-card">
+                <!-- Logo Section -->
+                <div class="logo-section">
+                    <div class="logo">
+                        <div class="logo-icon">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <span class="logo-text">FileConverter</span>
+                    </div>
+                    
+                    <h1 class="welcome-text">Tekrar Hoş Geldin</h1>
+                    <p class="welcome-subtitle">Dosya dönüştürme işlemlerine devam etmek için giriş yap</p>
+                </div>
+
+                <!-- Login Form -->
+                <div class="form-section">
+                    <form id="loginForm" novalidate>
+                        <div class="input-group">
+                            <input 
+                                type="email" 
+                                id="email" 
+                                name="email" 
+                                class="form-input" 
+                                placeholder=" "
+                                required
+                                aria-describedby="email-error"
+                            >
+                            <label for="email" class="input-label">E-posta Adresi</label>
+                            <div id="email-error" class="error-message" role="alert">
+                                Geçerli bir e-posta adresi girin
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <input 
+                                type="password" 
+                                id="password" 
+                                name="password" 
+                                class="form-input" 
+                                placeholder=" "
+                                required
+                                minlength="6"
+                                aria-describedby="password-error"
+                            >
+                            <label for="password" class="input-label">Şifre</label>
+                            <button type="button" class="password-toggle" aria-label="Şifreyi göster/gizle">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                    <circle cx="12" cy="12" r="3"/>
+                                </svg>
+                            </button>
+                            <div id="password-error" class="error-message" role="alert">
+                                Şifre en az 6 karakter olmalıdır
+                            </div>
+                        </div>
+
+                        <div class="form-options">
+                            <label class="checkbox-wrapper">
+                                <div class="custom-checkbox">
+                                    <input type="checkbox" id="remember" name="remember">
+                                    <span class="checkmark"></span>
+                                </div>
+                                <span class="checkbox-label">Beni hatırla</span>
+                            </label>
+                            <a href="#" class="forgot-link">Şifremi unuttum?</a>
+                        </div>
+
+                        <button type="submit" class="login-button">
+                            <span class="button-text">GİRİŞ YAP</span>
+                        </button>
+                    </form>
+
+                    <!-- Signup Link -->
+                    <div class="signup-section">
+                        <p class="signup-text">
+                            Henüz hesabın yok mu? 
+                            <a href="register.html" class="signup-link">Hemen kayıt ol</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Enhanced form validation and interactions
+        const form = document.getElementById('loginForm');
+        const emailInput = document.getElementById('email');
+        const passwordInput = document.getElementById('password');
+        const emailError = document.getElementById('email-error');
+        const passwordError = document.getElementById('password-error');
+        const passwordToggle = document.querySelector('.password-toggle');
+        const loginButton = document.querySelector('.login-button');
+
+        // Password visibility toggle
+        passwordToggle.addEventListener('click', function() {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            
+            const icon = this.querySelector('svg');
+            if (type === 'text') {
+                icon.innerHTML = `
+                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94L17.94 17.94z"/>
+                    <path d="M1 1l22 22"/>
+                    <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19l-6.65-6.65a3 3 0 1 0-4.24-4.24z"/>
+                `;
+            } else {
+                icon.innerHTML = `
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                `;
+            }
+        });
+
+        // Real-time validation
+        emailInput.addEventListener('input', debounce(validateEmail, 300));
+        passwordInput.addEventListener('input', debounce(validatePassword, 300));
+
+        function debounce(func, wait) {
+            let timeout;
+            return function executedFunction(...args) {
+                const later = () => {
+                    clearTimeout(timeout);
+                    func(...args);
+                };
+                clearTimeout(timeout);
+                timeout = setTimeout(later, wait);
+            };
+        }
+
+        function validateEmail() {
+            const email = emailInput.value.trim();
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            
+            if (!email) {
+                clearError(emailInput, emailError);
+                return null;
+            }
+            
+            if (!emailRegex.test(email)) {
+                showError(emailInput, emailError, 'Geçerli bir e-posta adresi girin');
+                return false;
+            } else {
+                clearError(emailInput, emailError);
+                return true;
+            }
+        }
+
+        function validatePassword() {
+            const password = passwordInput.value;
+            
+            if (!password) {
+                clearError(passwordInput, passwordError);
+                return null;
+            }
+            
+            if (password.length < 6) {
+                showError(passwordInput, passwordError, 'Şifre en az 6 karakter olmalıdır');
+                return false;
+            } else {
+                clearError(passwordInput, passwordError);
+                return true;
+            }
+        }
+
+        function showError(input, errorElement, message) {
+            input.classList.add('error');
+            errorElement.textContent = message;
+            errorElement.classList.add('show');
+        }
+
+        function clearError(input, errorElement) {
+            input.classList.remove('error');
+            errorElement.classList.remove('show');
+        }
+
+        // Form submission with loading state
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const isEmailValid = validateEmail();
+            const isPasswordValid = validatePassword();
+            
+            if (isEmailValid && isPasswordValid) {
+                // Show loading state
+                loginButton.classList.add('loading');
+                loginButton.disabled = true;
+                
+                try {
+                    // Simulate API call
+                    await new Promise(resolve => setTimeout(resolve, 2000));
+                    
+                    // Success - redirect
+                    window.location.href = '/dashboard';
+                } catch (error) {
+                    // Handle error
+                    showError(emailInput, emailError, 'Giriş başarısız. Bilgilerinizi kontrol edin.');
+                } finally {
+                    // Reset loading state
+                    loginButton.classList.remove('loading');
+                    loginButton.disabled = false;
+                }
+            }
+        });
+
+        // Add smooth focus animations
+        document.querySelectorAll('.form-input').forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.classList.add('focused');
+            });
+            
+            input.addEventListener('blur', function() {
+                if (!this.value) {
+                    this.parentElement.classList.remove('focused');
+                }
+            });
+        });
+
+        // Keyboard accessibility improvements
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' && e.target.type !== 'submit') {
+                e.preventDefault();
+                const form = e.target.closest('form');
+                if (form) {
+                    const submitButton = form.querySelector('button[type="submit"]');
+                    if (submitButton && !submitButton.disabled) {
+                        submitButton.click();
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
